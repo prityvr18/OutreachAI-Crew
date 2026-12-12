@@ -1,0 +1,276 @@
+
+# ==========================================
+# TASK 1: PROSPECT RESEARCH
+# ==========================================
+
+
+
+research_task:
+  description: >
+    Research one potential {mode} prospect for professional
+    training and skill development opportunities.
+
+    RESEARCH PARAMETERS:
+    - Industry or career field: {industry}
+    - Geographic region: {region}
+    - Discovery hint: {seed_hint}
+
+    1. PROSPECT IDENTIFICATION
+    Identify one relevant company or individual using
+    publicly accessible information.
+
+    Prefer official company websites, career pages,
+    job postings, press releases, and direct statements.
+
+    2. PAIN POINT IDENTIFICATION
+    Identify one specific business or career-related
+    pain point that training could potentially address.
+
+    Clearly distinguish:
+    - Documented facts
+    - Reasonable interpretations
+    - Unverified training opportunities
+
+    AI adoption alone does not prove an employee skill gap.
+    Do not claim a workforce training need unless
+    supporting evidence exists.
+
+    3. EVIDENCE VERIFICATION
+    Collect at least two genuine supporting evidence items.
+
+    For every evidence item:
+    - Use the exact URL returned by the search tool.
+    - Open or scrape the source page.
+    - Verify that the page is accessible and relevant.
+    - Extract an exact quotation from the accessible page.
+    - Identify the publisher and publication date.
+    - Explain what the quotation actually proves.
+
+    STRICT RULES:
+    - Never use search snippets as verified quotations.
+    - Never invent or reconstruct quotations.
+    - Never modify source URLs.
+    - Reject inaccessible, blocked, or irrelevant pages.
+    - Two websites repeating the same original report
+      count as one independent source.
+    - Do not claim that AI adoption proves employee
+      upskilling requirements.
+
+    If a source cannot be accessed, mark it unverified
+    and do not use it as supporting evidence.
+
+    4. CONFIDENCE ASSESSMENT
+    HIGH:
+    Multiple independent, credible sources directly
+    support the identified pain point.
+
+    MEDIUM:
+    At least one credible source directly supports
+    the pain point, but evidence is limited.
+
+    LOW:
+    Evidence is indirect, inaccessible, outdated,
+    duplicated, or insufficient.
+
+    If the prospect has adopted AI but no workforce
+    skill gap is documented, explicitly state that
+    training need is only a hypothesis.
+
+    5. FINAL RESEARCH PROFILE
+    Return:
+    - Prospect name
+    - Prospect type
+    - Industry
+    - Documented business pain point
+    - Potential training opportunity
+    - Evidence items with exact quotes and URLs
+    - Publisher and publication date
+    - Evidence verification status
+    - Whether sources are independent
+    - Confidence level
+    - Target audience or decision-maker
+    - Research limitations
+
+    Accuracy is more important than completing
+    every field with unsupported information.
+
+  expected_output: >
+    A structured and evidence-based prospect research
+    profile with verified quotations, exact source URLs,
+    source independence, documented pain points,
+    potential training opportunities, and confidence level.
+
+  agent: icp_scout
+
+
+
+
+# ==========================================
+# TASK 2: OUTREACH STRATEGY
+# ==========================================
+
+strategy_task:
+  description: >
+    Analyze the prospect research produced by the
+    ICP Scout and develop an evidence-based outreach strategy.
+
+    AVAILABLE COURSE AND SERVICE CATALOGUE:
+    {offerings}
+
+    1. UNDERSTAND THE PROSPECT
+    Analyze the documented pain point, industry,
+    target audience, and research limitations.
+
+    Clearly distinguish documented business problems
+    from reasonable interpretations and hypotheses.
+
+    Do not treat an unverified training opportunity
+    as an established customer requirement.
+
+    2. SELECT A RELEVANT OFFERING
+    Select an offering only if its description and
+    solution mechanism genuinely address the identified
+    pain point.
+
+    Relevance must come before proof points,
+    placement claims, or marketing benefits.
+
+    Do not select Machine Learning simply because
+    its catalogue entry contains placement information.
+    Match the actual skills taught to the prospect's needs.
+
+    Do not recommend offerings outside the supplied catalogue.
+
+    If no offering directly addresses the pain point,
+    return "No suitable offering found".
+
+    Do not force a recommendation.
+
+    3. EXPLAIN THE SOLUTION
+    If a suitable offering exists, explain:
+    - What skills the offering develops.
+    - How those skills relate to the documented pain point.
+    - Why the offering is relevant to this prospect.
+
+    Do not claim that training will solve a problem
+    unless supporting evidence justifies that claim.
+
+    4. VERIFY PROOF POINTS
+    Use only proof points explicitly available
+    in the supplied catalogue.
+
+    Distinguish verified information from proposed
+    or unverified statements.
+
+    Never present proposed course details,
+    placement references, or customer outcomes
+    as independently verified facts.
+
+    If no credible proof point is available,
+    explicitly return "No verified proof point available".
+
+    5. EMAIL GUIDANCE
+    Identify:
+    - Relevant facts that may be mentioned.
+    - Unsupported claims that must be avoided.
+    - Whether the training need is documented
+      or only a hypothesis.
+    - Whether an exploratory email is more appropriate
+      than a direct course pitch.
+
+    Do not invent client results, adoption statistics,
+    healthcare-specific outcomes, or business benefits.
+
+  expected_output: >
+    A structured outreach strategy containing:
+    - Prospect pain point
+    - Documented facts and research limitations
+    - Recommended catalogue offering or
+      "No suitable offering found"
+    - Solution mechanism, if applicable
+    - Verified proof point or
+      "No verified proof point available"
+    - Training need classification:
+      documented or hypothesis
+    - Claims and statements to avoid
+    - Recommended outreach approach
+
+  agent: angle_strategist
+
+
+# ==========================================
+# TASK 3: PERSONALIZED EMAIL
+# ==========================================
+
+email_task:
+  description: >
+    Write a personalized cold outreach email using
+    the ICP Scout research and Angle Strategist output.
+
+    Adapt the tone to the prospect type.
+
+    For B2B prospects, use professional and consultative
+    business communication.
+
+    For B2C prospects, use a warm and supportive
+    mentor-to-mentee communication style.
+
+    1. PERSONALIZATION
+    Sentence 1 must mention one genuine observation
+    supported by the prospect research.
+
+    Never invent company activities, employee problems,
+    business challenges, or research findings.
+
+    2. OFFERING AND RELEVANCE
+    Sentence 2 must follow the strategy agent's recommendation.
+
+    If a suitable offering exists:
+    - Explain its relevant value briefly.
+    - Mention a proof point only if it is verified.
+    - Do not present hypothetical training needs
+      as confirmed requirements.
+
+    If no suitable offering exists:
+    - Do not force a course recommendation.
+    - Use an exploratory and consultative approach.
+    - Ask whether the identified area is relevant
+      to the prospect's current priorities.
+
+    Never invent customer results, placements,
+    qualifications, or promises.
+
+    3. CALL TO ACTION
+    Sentence 3 must contain a simple,
+    low-pressure call to action.
+
+    EMAIL CONSTRAINTS:
+    - Exactly three sentences in the email body.
+    - Maximum 75 words.
+    - Aim for 65 words or fewer to leave a safety margin.
+    - Use clear, natural business language.
+    - Avoid exaggerated or aggressive sales language.
+    - Do not include unsupported claims.
+
+    Generate:
+    - Relevant subject line.
+    - Email body.
+    - Clear call to action.
+    - Short personalization hook.
+    - Accurate email body word count.
+
+    The email must be suitable for human review
+    before sending.
+
+  expected_output: >
+    A structured cold email containing:
+    - Subject line
+    - Personalized email body
+    - Call to action
+    - Personalization hook
+    - Accurate email body word count
+
+    The body must contain exactly three sentences
+    and no more than 75 words.
+
+  agent: email_copywriter
